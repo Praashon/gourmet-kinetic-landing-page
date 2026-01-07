@@ -56,7 +56,7 @@ export function ReservationCTA() {
                     </motion.h2>
 
                     <motion.p
-                        className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto"
+                        className="text-white/60 text-lg md:text-xl max-w-lg mx-auto"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}

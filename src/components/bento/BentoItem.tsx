@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 
@@ -50,9 +50,29 @@ const itemVariants = {
 
 export function BentoItem({ image, title, description, index, className }: BentoItemProps) {
     const [isHovered, setIsHovered] = useState(false);
+    const cardRef = useRef<HTMLDivElement>(null);
+    const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!cardRef.current) return;
+        const rect = cardRef.current.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        setTilt({ rotateX, rotateY });
+    };
+
+    const handleMouseLeave = () => {
+        setIsHovered(false);
+        setTilt({ rotateX: 0, rotateY: 0 });
+    };
 
     return (
         <motion.div
+            ref={cardRef}
             className={cn(
                 "relative overflow-hidden cursor-pointer gpu-accelerated card-luxury",
                 className
@@ -64,14 +84,20 @@ export function BentoItem({ image, title, description, index, className }: Bento
             viewport={{ once: true, amount: 0.3 }}
             layout
             onHoverStart={() => setIsHovered(true)}
-            onHoverEnd={() => setIsHovered(false)}
-            whileHover={{
-                scale: 1.02,
-                zIndex: 10,
+            onHoverEnd={handleMouseLeave}
+            onMouseMove={handleMouseMove}
+            animate={{
+                rotateX: tilt.rotateX,
+                rotateY: tilt.rotateY,
+                scale: isHovered ? 1.02 : 1,
             }}
+            whileHover={{ zIndex: 10 }}
             transition={{
                 layout: { duration: 0.4, type: "spring", stiffness: 200, damping: 25 },
+                rotateX: { type: "spring", stiffness: 300, damping: 30 },
+                rotateY: { type: "spring", stiffness: 300, damping: 30 },
             }}
+            style={{ transformStyle: "preserve-3d", perspective: 1000 }}
         >
             <motion.div
                 className="absolute inset-0"
@@ -111,14 +137,14 @@ export function BentoItem({ image, title, description, index, className }: Bento
             />
 
             <motion.div
-                className="absolute bottom-0 left-0 right-0 p-6 md:p-8"
+                className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6 lg:p-8 text-center flex flex-col items-center justify-center"
                 animate={{
                     y: isHovered ? 0 : 10,
                 }}
                 transition={{ duration: 0.3 }}
             >
                 <motion.h3
-                    className="text-xl md:text-2xl font-bold text-white mb-2"
+                    className="text-lg sm:text-xl md:text-2xl lg:text-2xl font-bold text-white mb-1.5 sm:mb-2"
                     animate={{
                         fontWeight: isHovered ? 800 : 700,
                     }}
@@ -127,7 +153,7 @@ export function BentoItem({ image, title, description, index, className }: Bento
                     {title}
                 </motion.h3>
                 <motion.p
-                    className="text-white/60 text-sm leading-relaxed"
+                    className="text-white/60 text-xs sm:text-sm md:text-sm leading-relaxed max-w-xs sm:max-w-sm md:max-w-md mx-auto"
                     animate={{
                         opacity: isHovered ? 1 : 0.7,
                         y: isHovered ? 0 : 5,
@@ -139,7 +165,7 @@ export function BentoItem({ image, title, description, index, className }: Bento
             </motion.div>
 
             <motion.div
-                className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
                 animate={{
                     scale: isHovered ? 1 : 0,
                     opacity: isHovered ? 1 : 0,
@@ -151,7 +177,7 @@ export function BentoItem({ image, title, description, index, className }: Bento
                     border: "1px solid rgba(212, 175, 55, 0.3)",
                 }}
             >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="sm:w-4 sm:h-4">
                     <path
                         d="M4 12L12 4M12 4H6M12 4V10"
                         stroke="#D4AF37"

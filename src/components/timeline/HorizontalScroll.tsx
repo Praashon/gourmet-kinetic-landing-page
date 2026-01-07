@@ -46,7 +46,7 @@ export function HorizontalScroll() {
     const backgroundColor = useTransform(
         scrollYProgress,
         [0, 0.3, 0.7, 1],
-        ["#0A0A0B", "#120f0d", "#1a1210", "#7C4D3A"]
+        ["#0A0A0B", "#120f0d", "#151516", "#1a1210"]
     );
 
     const glowOpacity = useTransform(

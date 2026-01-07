@@ -9,6 +9,9 @@
   --color-glaze-light: #E5C85A;
   --color-slate: #1E1E20;
   --color-slate-glass: rgba(30, 30, 32, 0.7);
+  --color-cobalt: #3D5AFE;
+  --color-cobalt-glow: rgba(61, 90, 254, 0.3);
+  --color-phantom: rgba(30, 30, 32, 0.85);
   --color-white-alpha-5: rgba(255, 255, 255, 0.05);
   --color-white-alpha-10: rgba(255, 255, 255, 0.1);
   --color-white-alpha-20: rgba(255, 255, 255, 0.2);
@@ -22,6 +25,7 @@
   
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -298,4 +302,28 @@ body::before {
       0 0 60px var(--color-glaze-glow),
       0 0 80px var(--color-glaze-glow);
   }
+}
+
+@keyframes haptic-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.animate-haptic {
+  animation: haptic-pulse 0.15s ease-out;
+}
+
+.phantom-glass {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: var(--color-phantom);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-spatial-sm);
+}
+
+.glow-cobalt {
+  box-shadow: 
+    0 0 20px var(--color-cobalt-glow),
+    0 0 40px var(--color-cobalt-glow);
 }

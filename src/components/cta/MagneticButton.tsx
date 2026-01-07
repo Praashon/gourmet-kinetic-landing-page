@@ -61,12 +61,14 @@ export function MagneticButton({ children, className = "", onClick }: MagneticBu
                 style={{
                     x,
                     y,
-                    background: "linear-gradient(135deg, #D4AF37 0%, #9B6B52 50%, #7C4D3A 100%)",
-                    color: "#0A0A0B",
+                    background: "linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(124, 77, 58, 0.2) 100%)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid rgba(212, 175, 55, 0.3)",
+                    color: "#fff",
                     boxShadow: isHovered
-                        ? "0 0 60px rgba(212, 175, 55, 0.5), 0 0 100px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4)"
-                        : "0 0 40px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
-                    transition: "box-shadow 0.3s ease",
+                        ? "0 0 40px rgba(212, 175, 55, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.1)"
+                        : "0 0 20px rgba(212, 175, 55, 0.1), inset 0 0 10px rgba(212, 175, 55, 0.05)",
+                    transition: "all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 }}
                 onMouseMove={handleMouseMove}
                 onMouseEnter={() => setIsHovered(true)}

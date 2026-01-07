@@ -38,7 +38,7 @@ export function AnimatedHeadline({ text, className = "" }: AnimatedHeadlineProps
             style={{ perspective: 1000 }}
         >
             {words.map((word, wordIndex) => (
-                <span key={wordIndex} className="inline-block mr-[0.25em]">
+                <span key={wordIndex} className="inline-block">
                     {word.split("").map((char, charIndex) => {
                         const globalIndex = words
                             .slice(0, wordIndex)
@@ -57,6 +57,7 @@ export function AnimatedHeadline({ text, className = "" }: AnimatedHeadlineProps
                                 whileHover={{
                                     fontWeight: 900,
                                     scale: 1.05,
+                                    textShadow: "0 0 20px rgba(212, 175, 55, 0.5)",
                                     transition: { duration: 0.2 },
                                 }}
                             >
@@ -64,6 +65,7 @@ export function AnimatedHeadline({ text, className = "" }: AnimatedHeadlineProps
                             </motion.span>
                         );
                     })}
+                    {wordIndex < words.length - 1 && <span className="inline-block w-[0.3em]">&nbsp;</span>}
                 </span>
             ))}
         </motion.h1>

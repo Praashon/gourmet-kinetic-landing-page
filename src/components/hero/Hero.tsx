@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AnimatedHeadline } from "./AnimatedHeadline";
 import { ParallaxImage } from "./ParallaxImage";
+import { AmbientParticles } from "./AmbientParticles";
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -95,6 +96,8 @@ export function Hero() {
                     }}
                 />
             </motion.div>
+
+            <AmbientParticles />
 
             <motion.div
                 className="container mx-auto px-6 md:px-12 relative z-10"
