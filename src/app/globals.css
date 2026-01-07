@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #0a0a0b;
+  --color-umber: #7c4d3a;
+  --color-glaze: #d4af37;
+  --color-slate: #1e1e20;
+  --color-slate-glass: rgba(30, 30, 32, 0.6);
+  --color-white-alpha-10: rgba(255, 255, 255, 0.1);
+  --color-white-alpha-20: rgba(255, 255, 255, 0.2);
+
+  --radius-spatial: 2.5rem;
+  --radius-spatial-sm: 1.25rem;
+
+  --font-kinetic: "Geist", "Geist Variable", system-ui, sans-serif;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-obsidian);
+  color: #fff;
+  font-family: var(--font-kinetic);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-glaze);
+  color: var(--color-obsidian);
+}
+
+.glass-panel {
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  background: var(--color-slate-glass);
+  border: 0.5px solid var(--color-white-alpha-10);
+  border-radius: var(--radius-spatial);
+}
+
+.glass-panel-sm {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: var(--color-slate-glass);
+  border: 0.5px solid var(--color-white-alpha-10);
+  border-radius: var(--radius-spatial-sm);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-glaze) 0%,
+    var(--color-umber) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
 }
