@@ -70,7 +70,18 @@ const scrollIndicatorVariants = {
 
 export function Hero() {
     return (
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-obsidian">
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-mesh">
+            <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    background: `
+            radial-gradient(ellipse at 30% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+            radial-gradient(ellipse at 70% 80%, rgba(124, 77, 58, 0.12) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 50%, rgba(30, 30, 32, 0.3) 0%, transparent 80%)
+          `,
+                }}
+            />
+
             <motion.div
                 className="absolute inset-0 z-0"
                 variants={clipPathVariants}
@@ -80,7 +91,7 @@ export function Hero() {
                 <div
                     className="absolute inset-0"
                     style={{
-                        background: "radial-gradient(ellipse at center, rgba(124, 77, 58, 0.15) 0%, transparent 60%)",
+                        background: "radial-gradient(ellipse at center, rgba(124, 77, 58, 0.2) 0%, transparent 60%)",
                     }}
                 />
             </motion.div>
@@ -91,15 +102,25 @@ export function Hero() {
                 initial="hidden"
                 animate="visible"
             >
-                <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-24">
-                    <div className="space-y-8">
-                        <AnimatedHeadline
-                            text="Taste the Future"
-                            className="text-white"
-                        />
+                <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center min-h-screen py-24">
+                    <div className="space-y-10">
+                        <div>
+                            <motion.span
+                                className="inline-block text-glaze text-sm tracking-[0.4em] uppercase font-medium mb-6"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.5, duration: 0.6 }}
+                            >
+                                Fine Dining Reimagined
+                            </motion.span>
+                            <AnimatedHeadline
+                                text="Taste the Future"
+                                className="text-white heading-display"
+                            />
+                        </div>
 
                         <motion.p
-                            className="text-xl md:text-2xl text-white/60 max-w-lg font-light leading-relaxed"
+                            className="text-xl md:text-2xl text-white/70 max-w-lg font-light leading-relaxed"
                             variants={subtitleVariants}
                         >
                             Where culinary innovation meets timeless tradition.
@@ -107,26 +128,22 @@ export function Hero() {
                         </motion.p>
 
                         <motion.div
-                            className="flex gap-4 pt-4"
+                            className="flex flex-wrap gap-4 pt-4"
                             variants={subtitleVariants}
                         >
                             <motion.button
-                                className="glass-panel-sm px-8 py-4 text-glaze font-medium text-lg"
-                                whileHover={{
-                                    scale: 1.02,
-                                    borderColor: "rgba(212, 175, 55, 0.3)",
-                                }}
-                                whileTap={{ scale: 0.98 }}
-                            >
-                                Explore Menu
-                            </motion.button>
-                            <motion.button
-                                className="px-8 py-4 bg-glaze text-obsidian font-semibold text-lg rounded-spatial-sm"
+                                className="btn-secondary text-lg"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                style={{ borderRadius: "1.25rem" }}
                             >
-                                Reserve Now
+                                <span className="relative z-10">Explore Menu</span>
+                            </motion.button>
+                            <motion.button
+                                className="btn-primary text-lg animate-pulse-glow"
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                            >
+                                <span className="relative z-10">Reserve Now</span>
                             </motion.button>
                         </motion.div>
                     </div>
@@ -135,6 +152,12 @@ export function Hero() {
                         className="relative h-[500px] md:h-[600px] lg:h-[700px]"
                         variants={clipPathVariants}
                     >
+                        <div
+                            className="absolute -inset-4 rounded-spatial opacity-50 blur-3xl"
+                            style={{
+                                background: "radial-gradient(ellipse at center, rgba(212, 175, 55, 0.3) 0%, rgba(124, 77, 58, 0.2) 50%, transparent 70%)",
+                            }}
+                        />
                         <ParallaxImage
                             src="/hero-dish.jpg"
                             alt="Signature dish"
@@ -144,27 +167,13 @@ export function Hero() {
                 </div>
 
                 <motion.div
-                    className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+                    className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
                     variants={scrollIndicatorVariants}
                     initial="hidden"
                     animate={["visible", "bounce"]}
                 >
-                    <span className="text-white/40 text-sm tracking-widest uppercase">Scroll</span>
-                    <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="text-glaze"
-                    >
-                        <path
-                            d="M12 5v14M5 12l7 7 7-7"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
+                    <span className="text-white/50 text-xs tracking-[0.3em] uppercase font-medium">Discover</span>
+                    <div className="w-px h-8 bg-gradient-to-b from-glaze to-transparent" />
                 </motion.div>
             </motion.div>
         </section>

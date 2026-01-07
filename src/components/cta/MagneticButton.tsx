@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 
 interface MagneticButtonProps {
     children: React.ReactNode;
@@ -53,28 +53,37 @@ export function MagneticButton({ children, className = "", onClick }: MagneticBu
         }, 600);
     };
 
-    const scale = useTransform(
-        [x, y] as const,
-        ([latestX, latestY]: [number, number]) => {
-            const distance = Math.sqrt(latestX ** 2 + latestY ** 2);
-            return 1 + distance * 0.001;
-        }
-    );
-
     return (
         <>
             <motion.button
                 ref={buttonRef}
-                className={`relative overflow-hidden gpu-accelerated ${className}`}
-                style={{ x, y, scale }}
+                className={`relative overflow-hidden gpu-accelerated rounded-spatial ${className}`}
+                style={{
+                    x,
+                    y,
+                    background: "linear-gradient(135deg, #D4AF37 0%, #9B6B52 50%, #7C4D3A 100%)",
+                    color: "#0A0A0B",
+                    boxShadow: isHovered
+                        ? "0 0 60px rgba(212, 175, 55, 0.5), 0 0 100px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4)"
+                        : "0 0 40px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+                    transition: "box-shadow 0.3s ease",
+                }}
                 onMouseMove={handleMouseMove}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={handleMouseLeave}
                 onClick={handleClick}
                 whileTap={{ scale: 0.96 }}
+                whileHover={{ scale: 1.02 }}
             >
+                <motion.div
+                    className="absolute inset-0"
+                    style={{
+                        background: "linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%)",
+                    }}
+                />
+
                 <motion.span
-                    className="relative z-10 block"
+                    className="relative z-10 block font-bold"
                     animate={{
                         x: isHovered ? mouseX.get() * 0.1 : 0,
                         y: isHovered ? mouseY.get() * 0.1 : 0,
@@ -84,25 +93,27 @@ export function MagneticButton({ children, className = "", onClick }: MagneticBu
                 </motion.span>
 
                 <motion.div
-                    className="absolute inset-0 bg-glaze/10"
-                    initial={{ scale: 0, opacity: 0 }}
+                    className="absolute inset-0"
+                    initial={{ opacity: 0 }}
                     animate={{
-                        scale: isHovered ? 1.5 : 0,
                         opacity: isHovered ? 1 : 0,
                     }}
-                    transition={{ duration: 0.4 }}
-                    style={{ borderRadius: "inherit" }}
+                    transition={{ duration: 0.3 }}
+                    style={{
+                        background: "linear-gradient(135deg, #E5C85A 0%, #D4AF37 50%, #9B6B52 100%)",
+                    }}
                 />
 
                 <AnimatePresence>
                     {isClicked && (
                         <motion.div
-                            className="absolute inset-0 bg-glaze"
+                            className="absolute inset-0"
                             initial={{ scale: 0, opacity: 0 }}
                             animate={{ scale: 2, opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
                             style={{
+                                background: "#D4AF37",
                                 borderRadius: "50%",
                                 transformOrigin: "center",
                             }}
@@ -114,14 +125,18 @@ export function MagneticButton({ children, className = "", onClick }: MagneticBu
             <AnimatePresence>
                 {isClicked && (
                     <motion.div
-                        className="fixed inset-0 z-50 bg-glaze flex items-center justify-center"
+                        className="fixed inset-0 z-50 flex items-center justify-center"
                         initial={{ clipPath: "circle(0% at 50% 50%)" }}
                         animate={{ clipPath: "circle(150% at 50% 50%)" }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
+                        style={{
+                            background: "linear-gradient(135deg, #D4AF37 0%, #9B6B52 100%)",
+                        }}
                     >
                         <motion.div
-                            className="text-center text-obsidian"
+                            className="text-center"
+                            style={{ color: "#0A0A0B" }}
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4, duration: 0.5 }}
@@ -145,7 +160,7 @@ export function MagneticButton({ children, className = "", onClick }: MagneticBu
                             <h3 className="text-3xl md:text-4xl font-bold mb-2">
                                 Reservation Confirmed
                             </h3>
-                            <p className="text-obsidian/70 text-lg">
+                            <p className="opacity-70 text-lg">
                                 We look forward to welcoming you
                             </p>
                         </motion.div>

@@ -54,7 +54,7 @@ export function BentoItem({ image, title, description, index, className }: Bento
     return (
         <motion.div
             className={cn(
-                "relative overflow-hidden rounded-spatial cursor-pointer gpu-accelerated",
+                "relative overflow-hidden cursor-pointer gpu-accelerated card-luxury",
                 className
             )}
             custom={index}
@@ -92,30 +92,35 @@ export function BentoItem({ image, title, description, index, className }: Bento
             <div
                 className="absolute inset-0"
                 style={{
-                    background: "linear-gradient(180deg, transparent 40%, rgba(10, 10, 11, 0.9) 100%)",
+                    background: `
+            linear-gradient(180deg, transparent 30%, rgba(10, 10, 11, 0.6) 70%, rgba(10, 10, 11, 0.95) 100%),
+            linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%)
+          `,
                 }}
             />
 
             <motion.div
-                className="absolute inset-0 glass-panel opacity-0"
+                className="absolute inset-0"
                 animate={{
-                    opacity: isHovered ? 0.3 : 0,
+                    opacity: isHovered ? 1 : 0,
                 }}
                 transition={{ duration: 0.3 }}
+                style={{
+                    background: "radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%)",
+                }}
             />
 
             <motion.div
-                className="absolute bottom-0 left-0 right-0 p-6"
+                className="absolute bottom-0 left-0 right-0 p-6 md:p-8"
                 animate={{
                     y: isHovered ? 0 : 10,
-                    opacity: isHovered ? 1 : 0.8,
                 }}
                 transition={{ duration: 0.3 }}
             >
                 <motion.h3
-                    className="text-xl md:text-2xl font-semibold text-white mb-2"
+                    className="text-xl md:text-2xl font-bold text-white mb-2"
                     animate={{
-                        fontWeight: isHovered ? 800 : 600,
+                        fontWeight: isHovered ? 800 : 700,
                     }}
                     transition={{ duration: 0.2 }}
                 >
@@ -124,8 +129,8 @@ export function BentoItem({ image, title, description, index, className }: Bento
                 <motion.p
                     className="text-white/60 text-sm leading-relaxed"
                     animate={{
-                        opacity: isHovered ? 1 : 0,
-                        y: isHovered ? 0 : 10,
+                        opacity: isHovered ? 1 : 0.7,
+                        y: isHovered ? 0 : 5,
                     }}
                     transition={{ duration: 0.3, delay: isHovered ? 0.1 : 0 }}
                 >
@@ -134,12 +139,17 @@ export function BentoItem({ image, title, description, index, className }: Bento
             </motion.div>
 
             <motion.div
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-glaze/20 flex items-center justify-center"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center"
                 animate={{
                     scale: isHovered ? 1 : 0,
                     opacity: isHovered ? 1 : 0,
                 }}
                 transition={{ duration: 0.3 }}
+                style={{
+                    background: "linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(124, 77, 58, 0.3) 100%)",
+                    backdropFilter: "blur(8px)",
+                    border: "1px solid rgba(212, 175, 55, 0.3)",
+                }}
             >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path
@@ -151,6 +161,17 @@ export function BentoItem({ image, title, description, index, className }: Bento
                     />
                 </svg>
             </motion.div>
+
+            <motion.div
+                className="absolute inset-0 pointer-events-none"
+                animate={{
+                    opacity: isHovered ? 1 : 0,
+                }}
+                transition={{ duration: 0.3 }}
+                style={{
+                    boxShadow: "inset 0 0 60px rgba(212, 175, 55, 0.1)",
+                }}
+            />
         </motion.div>
     );
 }

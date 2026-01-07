@@ -36,38 +36,30 @@ const ingredients = [
     },
 ];
 
-const headerVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.8,
-            ease: [0.34, 1.56, 0.64, 1],
-        },
-    },
-};
-
 export function BentoGrid() {
     return (
-        <section className="relative py-32 bg-obsidian overflow-hidden">
+        <section className="relative py-32 overflow-hidden">
             <div
-                className="absolute inset-0 opacity-30"
+                className="absolute inset-0"
                 style={{
-                    background: "radial-gradient(ellipse at 20% 50%, rgba(124, 77, 58, 0.2) 0%, transparent 50%)",
+                    background: `
+            radial-gradient(ellipse at 20% 30%, rgba(124, 77, 58, 0.15) 0%, transparent 40%),
+            radial-gradient(ellipse at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+            linear-gradient(180deg, #0A0A0B 0%, #0d0d0e 50%, #0A0A0B 100%)
+          `,
                 }}
             />
 
             <div className="container mx-auto px-6 md:px-12 relative z-10">
                 <motion.div
                     className="text-center mb-20"
-                    variants={headerVariants}
-                    initial="hidden"
-                    whileInView="visible"
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.8 }}
                 >
                     <motion.span
-                        className="text-glaze text-sm tracking-[0.3em] uppercase font-medium"
+                        className="inline-block text-glaze text-sm tracking-[0.4em] uppercase font-medium mb-4"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -76,16 +68,16 @@ export function BentoGrid() {
                         Curated Selection
                     </motion.span>
                     <motion.h2
-                        className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mt-4"
+                        className="text-4xl md:text-6xl lg:text-7xl font-bold text-white heading-display mb-6"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.3, duration: 0.8 }}
                     >
-                        Ingredients as Art
+                        Ingredients as <span className="text-gradient">Art</span>
                     </motion.h2>
                     <motion.p
-                        className="text-white/50 text-lg md:text-xl mt-6 max-w-2xl mx-auto"
+                        className="text-white/50 text-lg md:text-xl max-w-2xl mx-auto"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -95,11 +87,13 @@ export function BentoGrid() {
                     </motion.p>
                 </motion.div>
 
+                <div className="section-divider mb-16" />
+
                 <motion.div
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"
                     layout
                 >
-                    <BentoItem {...ingredients[0]} index={0} className="h-[400px] lg:col-span-2" />
+                    <BentoItem {...ingredients[0]} index={0} className="h-[400px] lg:col-span-2 lg:row-span-1" />
                     <BentoItem {...ingredients[1]} index={1} className="h-[400px]" />
                     <BentoItem {...ingredients[2]} index={2} className="h-[350px]" />
                     <BentoItem {...ingredients[3]} index={3} className="h-[350px] lg:col-span-2" />

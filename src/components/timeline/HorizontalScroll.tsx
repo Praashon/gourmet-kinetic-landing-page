@@ -45,8 +45,14 @@ export function HorizontalScroll() {
 
     const backgroundColor = useTransform(
         scrollYProgress,
+        [0, 0.3, 0.7, 1],
+        ["#0A0A0B", "#120f0d", "#1a1210", "#7C4D3A"]
+    );
+
+    const glowOpacity = useTransform(
+        scrollYProgress,
         [0, 0.5, 1],
-        ["#0A0A0B", "#1a1210", "#7C4D3A"]
+        [0.1, 0.3, 0.5]
     );
 
     return (
@@ -59,16 +65,20 @@ export function HorizontalScroll() {
                 className="sticky top-0 h-screen overflow-hidden"
                 style={{ backgroundColor }}
             >
-                <div
-                    className="absolute inset-0 opacity-50"
+                <motion.div
+                    className="absolute inset-0 pointer-events-none"
                     style={{
-                        background: "radial-gradient(ellipse at 80% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%)",
+                        opacity: glowOpacity,
+                        background: `
+              radial-gradient(ellipse at 30% 30%, rgba(212, 175, 55, 0.2) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 70%, rgba(124, 77, 58, 0.3) 0%, transparent 50%)
+            `,
                     }}
                 />
 
                 <div className="absolute top-24 left-0 right-0 text-center z-20">
                     <motion.span
-                        className="text-glaze text-sm tracking-[0.3em] uppercase font-medium"
+                        className="inline-block text-glaze text-sm tracking-[0.4em] uppercase font-medium mb-4"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -76,13 +86,13 @@ export function HorizontalScroll() {
                         Our Philosophy
                     </motion.span>
                     <motion.h2
-                        className="text-4xl md:text-6xl font-bold text-white mt-4"
+                        className="text-4xl md:text-6xl font-bold text-white heading-display"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
                     >
-                        The Process
+                        The <span className="text-gradient">Process</span>
                     </motion.h2>
                 </div>
 
@@ -91,7 +101,7 @@ export function HorizontalScroll() {
                     className="absolute top-1/2 -translate-y-1/2 left-0 h-[500px] flex items-center"
                     style={{ width: "fit-content", position: "relative" }}
                 >
-                    <div className="w-[15vw] flex-shrink-0" />
+                    <div className="w-[15vw] shrink-0" />
 
                     <motion.div
                         className="flex items-center gap-8"
@@ -108,7 +118,7 @@ export function HorizontalScroll() {
                         ))}
                     </motion.div>
 
-                    <div className="w-[15vw] flex-shrink-0" />
+                    <div className="w-[15vw] shrink-0" />
                 </div>
 
                 <motion.div
@@ -118,13 +128,17 @@ export function HorizontalScroll() {
                     viewport={{ once: true }}
                     transition={{ delay: 0.5 }}
                 >
-                    <div className="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
+                    <div className="w-32 h-1 rounded-full overflow-hidden" style={{ background: "rgba(255, 255, 255, 0.1)" }}>
                         <motion.div
-                            className="h-full bg-glaze rounded-full"
-                            style={{ scaleX: scrollYProgress, transformOrigin: "left" }}
+                            className="h-full rounded-full"
+                            style={{
+                                scaleX: scrollYProgress,
+                                transformOrigin: "left",
+                                background: "linear-gradient(90deg, #D4AF37, #9B6B52)",
+                            }}
                         />
                     </div>
-                    <span className="text-white/40 text-sm">Scroll to explore</span>
+                    <span className="text-white/40 text-xs tracking-[0.2em] uppercase font-medium">Scroll to explore</span>
                 </motion.div>
             </motion.div>
         </section>
