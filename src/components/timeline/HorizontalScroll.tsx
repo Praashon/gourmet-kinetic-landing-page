@@ -89,7 +89,7 @@ export function HorizontalScroll() {
                 <div
                     ref={scrollRef}
                     className="absolute top-1/2 -translate-y-1/2 left-0 h-[500px] flex items-center"
-                    style={{ width: "fit-content" }}
+                    style={{ width: "fit-content", position: "relative" }}
                 >
                     <div className="w-[15vw] flex-shrink-0" />
 
